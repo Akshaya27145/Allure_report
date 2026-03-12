@@ -1,20 +1,20 @@
 import {test, expect} from '@playwright/test';
 
-test.skip('verify page title', async ({ page }) =>
+test('verify page title', async ({ page }) =>
 {
     await page.goto('http://uitestingplayground.com/');
 
     await expect(page).toHaveTitle('UI Test Automation Playground');
 });
 
-test.skip('Click button with dynamic ID', async ({ page }) =>
+test('Click button with dynamic ID', async ({ page }) =>
 {
     await page.goto('http://uitestingplayground.com/dynamicid');
     await page.getByRole('button', {name:'Button with Dynamic ID'}).click();
     await expect(page.getByRole('button', {name:'Button with Dynamic ID'})).toBeVisible();
 });
 
-test.skip('Text input test', async ({ page }) =>
+test('Text input test', async ({ page }) =>
 {
     await page.goto('http://uitestingplayground.com/textinput');
     await page.fill('#newButtonName','Akshaya');
@@ -22,7 +22,7 @@ test.skip('Text input test', async ({ page }) =>
     await expect(page.locator('#updatingButton')).toHaveText('Akshaya');
 });
 
-test.skip('Visibility test', async ({page}) =>
+test('Visibility test', async ({page}) =>
 {
     await page.goto('http://uitestingplayground.com/visibility');
     await page.click('#hideButton');
